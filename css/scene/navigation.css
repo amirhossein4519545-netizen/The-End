@@ -1,0 +1,140 @@
+/* The observatory entrance sits at the foot of the same landscape as the letter. */
+.night {
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+}
+
+.sky-navigation {
+  display: flex;
+  direction: ltr;
+  padding-block: .3rem clamp(1.2rem, 3.8vh, 2.4rem);
+}
+
+.sky-navigation:has(.observatory-entry[hidden]) {
+  display: none;
+}
+
+.observatory-entry {
+  direction: rtl;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 1.05rem;
+  min-height: 62px;
+  padding: .48rem 1.05rem .52rem;
+  border: 1px solid rgb(200 215 238 / .31);
+  border-radius: 5px 17px 5px 17px;
+  color: #f6f0e4;
+  background: linear-gradient(110deg, rgb(8 21 39 / .95), rgb(15 32 53 / .9));
+  box-shadow: 0 3px 22px rgb(2 9 20 / .32);
+  text-align: start;
+  transition: border-color .22s, background-color .22s, transform .22s;
+}
+
+.entry-copy {
+  display: grid;
+  gap: .12rem;
+}
+
+.entry-title {
+  font: 400 1.35rem/1.34 Amiri, Georgia, serif;
+  color: #fbf1da;
+}
+
+.entry-hint {
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: #c8d1df;
+}
+
+.entry-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 7.35rem;
+  height: 2.05rem;
+  padding-inline: .35rem;
+  border-inline-start: 1px solid rgb(213 196 168 / .36);
+}
+
+.entry-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter .28s;
+}
+
+@media (hover: hover) {
+  .observatory-entry:hover {
+    transform: translateY(-2px);
+    border-color: #cbb793;
+    background-color: #172a45;
+  }
+
+  .observatory-entry:hover .entry-plate img {
+    filter: brightness(1.22);
+  }
+}
+
+@media (min-width: 951px) and (min-height: 600px) {
+  .night:has(.observatory-entry:not([hidden])) .experience {
+    padding-bottom: clamp(1.25rem, 4.5vh, 3.25rem);
+  }
+}
+
+@media (max-width: 950px) {
+  .sky-navigation {
+    justify-content: center;
+    padding-block: .2rem 1.15rem;
+  }
+
+  .night:has(.observatory-entry:not([hidden])) .experience {
+    padding-bottom: clamp(1.35rem, 4.5svh, 2.6rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .sky-navigation {
+    padding-block: .2rem 1rem;
+  }
+
+  .observatory-entry {
+    min-height: 56px;
+    padding: .38rem .84rem;
+    column-gap: .7rem;
+  }
+
+  .entry-plate {
+    width: 6rem;
+  }
+
+  .entry-title {
+    font-size: 1.24rem;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 641px) {
+  .night:has(.observatory-entry:not([hidden])) .experience {
+    padding-block: .95rem .9rem;
+  }
+
+  .sky-navigation {
+    padding-block: 0 .58rem;
+  }
+
+  .observatory-entry {
+    min-height: 44px;
+    padding-block: .2rem;
+  }
+
+  .entry-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .observatory-entry { column-gap: .55rem; padding-inline: .65rem; }
+  .entry-plate { width: 4.6rem; }
+  .entry-title { white-space: nowrap; font-size: 1.15rem; }
+}

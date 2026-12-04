@@ -1,0 +1,173 @@
+.inscription {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  position: absolute;
+}
+
+.fereshteh-constellation {
+  display: block;
+  width: var(--name-width);
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px rgb(189 206 234 / .23));
+}
+
+.inscription-replay {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .43rem;
+  padding: .28rem .7rem;
+  border: 0;
+  border-radius: .6rem;
+  color: var(--dim);
+  background: transparent;
+  font: inherit;
+  font-size: .84rem;
+}
+
+.inscription-replay svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--warm);
+}
+
+@media (hover: hover) {
+  .inscription-replay:hover {
+    color: #fff1d5;
+    background: rgb(55 75 98 / .28);
+  }
+}
+
+/* The note is in normal flow. The moon and its inscription share the opposite side. */
+.letter[open] {
+  --moon-size: clamp(9rem, 22vh, 14.25rem);
+  --name-width: clamp(11.5rem, 21vw, 15.5rem);
+  --vignette-width: clamp(13.2rem, 31vw, 23.5rem);
+  --vignette-height: calc(var(--moon-size) + var(--name-width) / 2 + 3.9rem);
+  position: relative;
+  width: min(100%, 64rem);
+}
+
+.letter[open] > summary {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: var(--vignette-width);
+  margin: 0;
+  float: none;
+}
+
+.letter[open] .inscription {
+  width: var(--vignette-width);
+  inset-inline-end: 0;
+  inset-block-start: calc(var(--moon-size) + .75rem);
+}
+
+.letter[open] > .note {
+  min-height: var(--vignette-height);
+  align-content: center;
+  margin: 0;
+  margin-inline-end: calc(var(--vignette-width) + clamp(1.3rem, 4vw, 4rem));
+}
+
+/* A small screen has one short illustrated line followed directly by the letter. */
+@media (max-width: 719px) {
+  .letter[open] {
+    --moon-size: clamp(6.9rem, 30vw, 10rem);
+    --name-width: clamp(7.4rem, 37vw, 11.3rem);
+    --vignette-height: max(calc(var(--moon-size) + .4rem), calc(var(--name-width) / 2 + 2.8rem));
+    max-width: 34rem;
+  }
+
+  .letter[open] > summary, .letter[open] .inscription {
+    width: 48%;
+    min-height: var(--vignette-height);
+  }
+
+  .letter[open] > summary {
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    margin-inline-start: auto;
+  }
+
+  .letter[open] .inscription {
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    justify-content: center;
+  }
+
+  .letter[open] > .note {
+    margin: 1rem auto 0;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 720px) and (max-height: 500px) {
+  .letter[open] {
+    --moon-size: clamp(5.3rem, 21vh, 7.5rem);
+    --name-width: clamp(6.7rem, 15vw, 10rem);
+    --vignette-width: clamp(12.6rem, 31vw, 22rem);
+    --vignette-height: max(9.5rem, 31vh);
+  }
+
+  .letter[open] > summary {
+    inset-block-start: 50%;
+    width: var(--moon-size);
+    transform: translateY(-50%);
+  }
+
+  .letter[open] .inscription {
+    width: var(--name-width);
+    inset-block-start: 50%;
+    inset-inline-end: calc(var(--vignette-width) - var(--name-width));
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inscription.is-drawing .name-stroke {
+    stroke-dasharray: 1;
+    animation: inscribe-name .54s cubic-bezier(.24,.63,.38,1) both;
+    animation-delay: calc(.06s + var(--order) * .15s);
+  }
+
+  .inscription.is-drawing .name-stars circle,
+  .inscription.is-drawing .name-dots > g {
+    animation: kindle-name-star .65s ease-out both;
+    animation-delay: var(--star-delay, .24s);
+  }
+
+  .name-stars circle:nth-child(n+5) { --star-delay: .53s; }
+  .name-stars circle:nth-child(n+9) { --star-delay: .85s; }
+  .name-stars circle:nth-child(n+13) { --star-delay: 1.13s; }
+  .name-stars circle:nth-child(n+17) { --star-delay: 1.52s; }
+  .name-dots > g:nth-child(n+2) { --star-delay: .91s; }
+  .name-dots > g:nth-child(n+5) { --star-delay: 1.47s; }
+
+  .inscription.is-drawing .name-guides {
+    animation: kindle-guides .75s .97s both;
+  }
+}
+
+@keyframes inscribe-name {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes kindle-name-star {
+  from { opacity: .12; }
+  to { opacity: 1; }
+}
+
+@keyframes kindle-guides {
+  from { opacity: 0; }
+  to { opacity: .48; }
+}

@@ -1,0 +1,191 @@
+.chronicle {
+  position: relative;
+  flex-shrink: 0;
+  background: linear-gradient(120deg, #071222, #081527 60%, #071120);
+  border-top: 1px solid var(--rule);
+}
+
+.time-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.8rem;
+  padding-block: clamp(1.25rem, 3.1vh, 2.35rem) max(clamp(1.25rem, 3.1vh, 2.35rem), env(safe-area-inset-bottom));
+}
+
+.clock-heading {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+
+.section-mark {
+  color: var(--warm);
+  font-size: .95rem;
+}
+
+.clock-heading h2 {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.clock-heading p, .milestone time {
+  color: var(--dim);
+  font-size: .875rem;
+  line-height: 1.8;
+}
+
+.clock {
+  --cell-min: 4.15rem;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) repeat(3, minmax(var(--cell-min), 1fr));
+  align-items: start;
+}
+
+.clock-unit {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-inline-size: var(--cell-min);
+  padding-inline: .45rem;
+}
+
+.clock-unit + .clock-unit::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -1px;
+  top: .71rem;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #8193ad;
+  box-shadow: 0 .39rem #8193ad;
+}
+
+.digit {
+  direction: ltr;
+  white-space: nowrap;
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  color: #e0e7f2;
+}
+
+.clock-day .digit {
+  color: #f3e3c5;
+}
+
+.unit-name {
+  direction: rtl;
+  unicode-bidi: isolate;
+  color: var(--dim);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+.milestone {
+  justify-self: end;
+  display: grid;
+  justify-items: start;
+  padding-inline-start: .85rem;
+  border-inline-start: 1px solid #796e5a;
+}
+
+.milestone-title {
+  font-size: .95rem;
+  color: var(--warm);
+  line-height: 1.75;
+}
+
+.separator {
+  padding-inline: .18rem;
+  color: #899bb5;
+}
+
+.on-milestone .milestone-title, .on-milestone .clock-day .digit {
+  color: #ffe1a7;
+}
+
+.on-milestone .chronicle {
+  border-top-color: #a4936a;
+}
+
+.no-script {
+  text-align: center;
+  padding: 0 1rem 1rem;
+  color: var(--dim);
+}
+
+@media (max-width: 800px) {
+  .time-strip {
+    gap: .8rem;
+  }
+  .clock {
+    --cell-min: 3.15rem;
+  }
+  .clock-heading {
+    gap: .45rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .time-strip {
+    grid-template-columns: 1fr auto;
+    gap: .85rem .4rem;
+    padding-block: 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+  .clock-heading {
+    align-self: start;
+  }
+  .clock {
+    --cell-min: 0px;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    border-top: 1px solid rgb(182 206 238 / .12);
+    padding-top: .68rem;
+  }
+  .clock-unit + .clock-unit::before {
+    top: .57rem;
+  }
+  .digit {
+    font-size: 1.5rem;
+  }
+  .milestone {
+    align-self: start;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .clock-heading h2 {
+    font-size: .94rem;
+  }
+  .milestone-title {
+    font-size: .88rem;
+  }
+  .milestone time, .clock-heading p {
+    font-size: .8125rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .clock-heading {
+    gap: .23rem;
+  }
+  .section-mark {
+    display: none;
+  }
+}
+
+@media (max-height: 660px) and (min-width: 641px) {
+  .time-strip {
+    padding-block: 1rem;
+  }
+}
+
+@media (max-height: 670px) and (max-width: 640px) {
+  .time-strip {
+    row-gap: .5rem;
+  }
+}

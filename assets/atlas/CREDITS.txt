@@ -1,0 +1,16 @@
+Lunar close-up maps
+
+Tycho, Copernicus, Plato and Mare Tranquillitatis are shown using photographs from the Lunar Reconnaissance Orbiter Camera wide-angle camera. Image credit: NASA/GSFC/Arizona State University. Regional imagery served by NASA Moon Trek (JPL), LRO_WAC_Mosaic_Global_303ppd_v02.
+https://trek.nasa.gov/moon/
+https://trek.nasa.gov/tiles/Moon/EQ/LRO_WAC_Mosaic_Global_303ppd_v02/1.0.0/WMTSCapabilities.xml
+https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m
+
+The local, north-up images were reprojected from the global mosaic into an orthographic view centred on each named feature. The lunar reference sphere has a radius of 1,737.4 km. Full frame widths are 320 km for the three craters and 1,440 km for the mare. The bar gives the approximate scale at the map centre. These reference photographs retain the source mosaic lighting.
+
+Names, feature centres and diameters: IAU Working Group for Planetary System Nomenclature / USGS Gazetteer of Planetary Nomenclature.
+Tycho: https://planetarynames.wr.usgs.gov/Feature/6163
+Copernicus: https://planetarynames.wr.usgs.gov/Feature/1296
+Plato: https://planetarynames.wr.usgs.gov/Feature/4757
+Mare Tranquillitatis: https://planetarynames.wr.usgs.gov/Feature/3691
+
+The full-disk locator uses the NASA CGI Moon Kit albedo map credited separately in assets/lunar/CREDITS.txt. Its projection is orthographic, centred on 0 degrees latitude and longitude, with east on the right.

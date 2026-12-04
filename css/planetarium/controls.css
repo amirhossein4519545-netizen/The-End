@@ -1,0 +1,29 @@
+.planet-controls { grid-area: tools; direction: rtl; min-width: 0; display: grid; gap: .8rem; }
+.planet-selects { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.planet-selects label, .planet-target > label, .planet-time-control > label { display: block; color: #c9d4e2; font-size: .85rem; }
+.planet-controls select, .planet-controls button, .planet-retry {
+  min-height: 44px; border: 1px solid #8494a65e; border-radius: .55rem;
+  color: #f2ecdf; background: #152539; font: inherit; touch-action: manipulation;
+}
+.planet-controls select { display: block; width: 100%; margin-top: .18rem; padding: .22rem .45rem; color-scheme: dark; }
+.planet-time-control, .planet-target { padding-top: .6rem; border-block-start: 1px solid var(--obs-line); }
+#sky-hour { display: block; width: 100%; height: 32px; margin: 0; accent-color: #e0c397; cursor: pointer; }
+.planet-ticks { display: flex; justify-content: space-between; margin-top: -.12rem; font-size: .78rem; color: #c0cddd; }
+.planet-controls .planet-play { display: inline-flex; gap: .45rem; align-items: center; padding: .12rem .75rem; background: transparent; margin-top: .4rem; font-size: .86rem; }
+.planet-play [aria-hidden] { color: #e3c898; }
+#sky-readout { display: flex; justify-content: space-between; align-items: baseline; gap: .3rem; margin: .55rem 0 .25rem; }
+#sky-object-status { color: #f1ddb4; font-size: .93rem; }
+#sky-object-name { color: #bac6d6; font: italic 1rem Georgia,serif; }
+.planet-measures { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin: 0; }
+.planet-measures dt { color: #b7c5d8; font-size: .78rem; }
+.planet-measures dd { color: #f3eddf; font-size: .91rem; margin: 0; font-variant-numeric: tabular-nums; }
+.planet-controls .planet-jump { margin-top: .4rem; padding: .2rem .65rem; background: #243446; color: #ffebc5; font-size: .83rem; }
+.planet-lines { display: flex; align-items: center; gap: .5rem; cursor: pointer; min-height: 44px; margin-block: -.3rem; color: #d3deeb; font-size: .86rem; }
+.planet-lines input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: #d4b989; }
+.planet-controls .planet-save { color: #192334; background: #e0caa2; border-color: #e0caa2; font-size: .9rem; padding: .32rem .6rem; }
+.planet-retry { text-align: center; padding: .4rem; color: #f0dfc0; }
+.planet-controls button:disabled { opacity: .6; cursor: default; }
+@media (hover: hover) {
+  .planet-controls button:enabled:hover, .planet-controls select:hover { border-color: #e7d0a6; }
+  .planet-controls .planet-save:hover { background: #f3e1bd; }
+}

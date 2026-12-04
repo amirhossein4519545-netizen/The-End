@@ -1,0 +1,12 @@
+Observatory lunar surface
+
+NASA's Scientific Visualization Studio. CGI Moon Kit, visualization by Ernie Wright.
+The surface color comes from the Lunar Reconnaissance Orbiter Camera (LROC) wide-angle mosaic, collected by Arizona State University.
+For this site the global color map was projected onto a north-up, near-side lunar disk. The observatory shades that disk for the selected night.
+https://svs.gsfc.nasa.gov/4720/
+
+Nightly lunar data
+
+The 200 samples in js/data/lunar-nights.js were calculated with Astronomy Engine 2.1.19 by Don Cross. Each sample is taken at 14:30 UTC (18:00 Tehran), beginning on 19 May 2026 and ending on 4 December 2026.
+The values give the geocentric difference in ecliptic longitude between the Moon and Sun, illuminated percentage, lunar age in days, Earth–Moon center distance in kilometers, and the bright-limb direction on a lunar-north-up disk. The bright-limb angle increases counterclockwise from screen right.
+https://github.com/cosinekitty/astronomy

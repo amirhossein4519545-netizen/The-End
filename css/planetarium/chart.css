@@ -1,0 +1,24 @@
+.planet-panel { padding: clamp(1.05rem,3vw,2rem) clamp(1.05rem,4vw,3rem) 1rem; }
+.planet-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .85rem; }
+.planet-heading h3 { margin: 0; color: #f7eedc; font: 400 clamp(2.2rem,4.4vw,3.3rem)/1.2 Amiri, Georgia, serif; }
+.planet-heading time { color: #c4cfdd; font-size: .9rem; }
+.planet-clock { margin: 0; display: grid; text-align: end; line-height: 1.4; }
+.planet-clock bdi { color: #ead2a4; font-size: clamp(1.45rem,3.3vw,2rem); font-variant-numeric: tabular-nums; }
+.planet-clock span { color: #c4cfdd; font-size: .8rem; }
+.planet-layout { display: grid; grid-template-columns: minmax(0,1.36fr) minmax(0,.88fr); grid-template-areas: "chart tools"; direction: ltr; gap: clamp(1.2rem,3.6vw,2.9rem); align-items: start; }
+.planet-figure { grid-area: chart; min-width: 0; margin: 0; direction: rtl; }
+#sky-chart { display: block; width: 100%; aspect-ratio: 1; height: auto; border: 1px solid #71859d66; border-radius: .95rem; background: #091426; touch-action: manipulation; }
+.planet-figure figcaption { margin-top: .5rem; color: #bdc9d7; text-align: center; font-size: .8rem; line-height: 1.7; }
+@media (min-width: 701px) and (max-width: 865px) {
+  .obs-bar.has-atlas { grid-template-columns: auto 1fr auto; }
+  .obs-views { justify-self: center; }
+  .obs-views button { padding-inline: .5rem; }
+}
+@media (max-width: 700px) {
+  .planet-panel { padding: .7rem .85rem .55rem; }
+  .planet-layout { grid-template: "chart" auto "tools" auto / minmax(0,1fr); gap: .85rem; }
+  .planet-heading { margin-bottom: .55rem; }
+  .planet-heading h3 { font-size: 2rem; }
+  .planet-figure { width: min(100%,26rem); justify-self: center; }
+  .obs-views button { min-width: 0; padding-inline: .18rem; font-size: .8rem; }
+}

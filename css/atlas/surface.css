@@ -1,0 +1,112 @@
+.obs-bar.has-atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "title views close";
+  gap: .3rem .7rem;
+}
+.has-atlas .obs-title-group { grid-area: title; }
+.has-atlas .obs-close { grid-area: close; justify-self: end; }
+.obs-views {
+  grid-area: views;
+  display: inline-flex;
+  align-items: stretch;
+  padding: 2px;
+  border: 1px solid #8399b54f;
+  border-radius: .7rem;
+  background: #071324;
+}
+.obs-views button {
+  min-height: 44px;
+  padding: .2rem .9rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  background: transparent;
+  color: var(--obs-muted);
+  font-size: .87rem;
+  white-space: nowrap;
+}
+.obs-views button[aria-selected="true"] {
+  color: #fff0ce;
+  background: #213246;
+  border-color: #cbba9566;
+}
+.atlas-panel { padding: clamp(1.1rem, 3vw, 2rem) clamp(1.2rem, 4.8vw, 3.55rem) 1.1rem; }
+.atlas-layout {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.34fr) minmax(0, .85fr);
+  gap: clamp(1.25rem, 4.3vw, 3.4rem);
+  grid-template-areas: "map reading";
+  direction: ltr;
+}
+.atlas-visual { grid-area: map; min-width: 0; direction: rtl; }
+.atlas-reading { grid-area: reading; align-self: center; min-width: 0; direction: rtl; }
+.atlas-reading h3 {
+  margin: 0;
+  color: #f4ead7;
+  font: 400 clamp(2.1rem, 4vw, 3rem)/1.36 Amiri, Georgia, serif;
+}
+.atlas-latin {
+  margin-block: .05rem .32rem;
+  color: var(--obs-metal);
+  text-align: right;
+  font: italic 1.03rem/1.45 Georgia, serif;
+}
+.atlas-story { margin: .44rem 0 .9rem; color: #c7d2e1; line-height: 1.95; }
+.atlas-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+.atlas-choice,
+.atlas-tools button {
+  min-height: 44px;
+  border: 1px solid var(--obs-line);
+  border-radius: .55rem;
+  background: #14253a;
+  color: #e0e7ed;
+  touch-action: manipulation;
+}
+.atlas-choice { display: flex; align-items: center; gap: .55rem; padding: .35rem .7rem; text-align: start; }
+.atlas-choice::before {
+  content: "";
+  flex: none;
+  width: .48rem;
+  height: .48rem;
+  border: 1px solid #8fa2b8;
+  border-radius: 50%;
+}
+.atlas-choice[aria-pressed="true"] { color: #ffebc2; border-color: #c9b28496; background: #263344; }
+.atlas-choice[aria-pressed="true"]::before { border-color: #ead4a7; background: #ead4a7; }
+.atlas-meta { margin: .9rem 0 0; }
+.atlas-meta > div { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; border-top: 1px solid var(--obs-line); padding-block: .38rem; }
+.atlas-meta dt { color: var(--obs-muted); font-size: .83rem; }
+.atlas-meta dd { margin: 0; color: #f0e6d3; text-align: end; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.atlas-credits { margin: 1rem 0 0; border-top: 1px solid var(--obs-line); color: var(--obs-muted); font-size: .84rem; }
+.atlas-credits summary { width: fit-content; padding-block: .6rem; min-height: 44px; cursor: pointer; }
+.atlas-credits p { max-width: 44rem; padding-bottom: .45rem; line-height: 1.95; }
+.atlas-credits a { color: #e4d2ac; text-underline-offset: 3px; }
+@media (hover: hover) {
+  .obs-views button:hover,
+  .atlas-choice:hover,
+  .atlas-tools button:enabled:hover { border-color: #c4b699; color: #fff2d4; }
+}
+@media (max-width: 700px) {
+  .obs-bar.has-atlas {
+    grid-template-areas: "title close" "views views";
+    grid-template-columns: 1fr auto;
+    padding-block: .2rem .45rem;
+    row-gap: .1rem;
+  }
+  .obs-views { justify-self: stretch; }
+  .obs-views button { flex: 1; }
+  .atlas-panel { padding: .8rem .85rem .5rem; }
+  .atlas-layout { grid-template: "map" auto "reading" auto / minmax(0, 1fr); gap: .85rem; }
+  .atlas-field { max-width: 29rem; margin-inline: auto; }
+  .atlas-reading h3 { font-size: 2.04rem; }
+  .atlas-story { margin-bottom: .65rem; }
+}
+@media (max-width: 370px) {
+  .has-atlas .obs-title-group { gap: .32rem; }
+  .has-atlas .obs-title-group svg { width: 1.3rem; height: 1.3rem; }
+  .has-atlas .obs-title-group h2 { font-size: 1.17rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .obs-bar.has-atlas { position: static; }
+}

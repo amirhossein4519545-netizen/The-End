@@ -1,0 +1,19 @@
+/* The two registers follow the dynamics measured from the recorded piano. */
+@media (prefers-reduced-motion: no-preference) {
+  .lunar-stage .halo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(closest-side, transparent 42%, rgb(190 211 255 / .22) 48%, rgb(141 180 240 / .12) 57%, transparent 78%);
+    opacity: var(--piano-glow, 0);
+    transition: opacity .22s linear;
+  }
+
+  .night[data-piano-light] .glints i:nth-child(odd) {
+    animation: none;
+    opacity: var(--piano-glint, .48);
+    transition: opacity .14s linear;
+  }
+}

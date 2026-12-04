@@ -1,0 +1,18 @@
+Offline planetarium, Loop 2
+
+Star positions, Johnson V magnitudes and B−V colour indices were selected from the Bright Star Catalogue, 5th Revised Ed. (Preliminary Version), D. Hoffleit and W. H. Warren Jr. (1991), VizieR V/50/catalog. The site includes the 1,010 rows with V ≤ 4.60. Each keeps its HR identifier. Catalogue J2000 mean coordinates were rotated to the equator and equinox of date at the middle of the 200-night interval. Proper motion and annual aberration of individual stars are not modelled.
+https://cdsarc.cds.unistra.fr/viz-bin/cat/V/50
+https://heasarc.gsfc.nasa.gov/W3Browse/catalog/bsc5p.html
+
+The Moon and Sun tables were generated with Astronomy Engine 2.1.19 by Don Cross. For each of the 200 Tehran evenings starting May 19, 2026, apparent equatorial-of-date geocentric vectors were sampled at 18:00, midnight and 06:00 local time. The web app interpolates Cartesian coordinates and subtracts the observer's WGS84 position for lunar parallax. It uses nightly Greenwich apparent sidereal time advanced with the sidereal rate. The solar vector is used for twilight and the approximate appearance of the enlarged Moon symbol.
+https://github.com/cosinekitty/astronomy
+
+Local horizon coordinates are geometric. The projection is azimuthal equidistant, with the zenith in the centre, north up and east left as seen looking overhead. The soft Galactic band traces the Galactic equator. Constellation lines are schematic guides. Stars are plotted above the horizon even in twilight or daylight. Local obstructions, atmospheric extinction, weather and refraction are not simulated.
+
+Reference locations use rounded city-centre coordinates, east-positive longitude and approximate elevation. No device location is collected.
+Tehran 35.69 N, 51.39 E, 1150 m
+Ahvaz 31.32 N, 48.67 E, 20 m
+Tabriz 38.08 N, 46.29 E, 1410 m
+Shiraz 29.59 N, 52.58 E, 1500 m
+Mashhad 36.30 N, 59.60 E, 980 m
+https://iranians.global/twin/iran/

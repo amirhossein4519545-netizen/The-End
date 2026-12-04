@@ -1,0 +1,126 @@
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: max(clamp(1rem, 3.6vh, 2.4rem), env(safe-area-inset-top));
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: .52rem;
+  font: 400 clamp(1.45rem, 2.3vw, 1.9rem)/1.45 Amiri, serif;
+}
+
+.brand-moon {
+  width: 2.05rem;
+  height: 2.05rem;
+  color: var(--warm);
+}
+
+.sound {
+  position: relative;
+}
+
+.music {
+  min-height: 44px;
+  padding: .45rem 1rem;
+  gap: .53rem;
+  font-size: .9rem;
+}
+
+.music-note {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.levels {
+  display: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.levels i {
+  width: 2px;
+  height: .8rem;
+  border-radius: 2px;
+  background: currentColor;
+  animation: sound-level .85s ease-in-out infinite alternate;
+}
+
+.levels i:nth-child(2) {
+  height: 1rem;
+  animation-delay: -.4s;
+}
+
+.levels i:nth-child(3) {
+  height: .65rem;
+  animation-delay: -.6s;
+}
+
+.music[aria-pressed="true"] .levels {
+  display: inline-flex;
+}
+
+.music[aria-pressed="true"] .music-note {
+  display: none;
+}
+
+@keyframes sound-level {
+  from {
+    transform: scaleY(.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.music[aria-pressed="true"] {
+  color: #f0dfbc;
+  border-color: rgb(227 210 175 / .55);
+}
+
+#audio-status:not(:empty) {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: 0;
+  top: calc(100% + .5rem);
+  width: max-content;
+  max-width: 75vw;
+  padding: .6rem .9rem;
+  border: 1px solid var(--rule);
+  border-radius: .6rem;
+  background: #0e1e35;
+  font-size: .875rem;
+}
+
+@media (hover: hover) {
+  .music:hover {
+    background: #20324d;
+    border-color: #7c8fa9;
+  }
+}
+
+@media (max-width: 640px) {
+  .wordmark {
+    gap: .35rem;
+    font-size: 1.45rem;
+  }
+  .brand-moon {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+  .music {
+    padding-inline: .85rem;
+  }
+}
+
+@media (max-height: 660px) and (min-width: 641px) {
+  .masthead {
+    padding-top: .8rem;
+  }
+}

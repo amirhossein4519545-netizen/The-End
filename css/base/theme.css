@@ -1,0 +1,106 @@
+@font-face {
+  font-family: Vazirmatn;
+  src: url("../../assets/vazirmatn.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Amiri;
+  src: url("../../assets/amiri.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ink: #f3f3fa;
+  --dim: #b7c3d4;
+  --warm: #e3d2af;
+  --rule: rgb(196 217 247 / .19);
+  --night: #050e20;
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  color: var(--ink);
+  background: var(--night);
+  font-synthesis: none;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, p {
+  margin: 0;
+}
+
+button, summary {
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: #ded0b5;
+  color: #071124;
+}
+
+:focus-visible {
+  outline: 2px solid #f5e4bd;
+  outline-offset: 5px;
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.frame {
+  width: min(calc(100% - clamp(2rem, 10vw, 11rem)), 78rem);
+  margin-inline: auto;
+}
+
+.music, .touch-prompt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(195 216 249 / .26);
+  border-radius: 99px;
+  background: rgb(16 32 56 / .7);
+  line-height: 1.4;
+  transition: background .2s, border-color .2s;
+}
+
+@media (max-width: 800px) {
+  .frame {
+    width: calc(100% - 3rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .frame {
+    width: calc(100% - 2.4rem);
+  }
+}
+
+@media (max-width: 350px) {
+  .frame {
+    width: calc(100% - 1.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

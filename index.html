@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050e20">
+  <meta name="description" content="چند خط زیر نور ماه، از امیرحسین برای فرشته.">
+  <title>شبِ دویستم · برای فرشته</title>
+  <link rel="icon" href="./assets/moon-icon.png" type="image/png">
+  <link rel="stylesheet" href="./css/base/theme.css">
+  <link rel="stylesheet" href="./css/scene/sky.css">
+  <link rel="stylesheet" href="./css/scene/masthead.css">
+  <link rel="stylesheet" href="./css/scene/moon.css">
+  <link rel="stylesheet" href="./css/scene/letter.css">
+  <link rel="stylesheet" href="./css/components/clock.css">
+  <link rel="stylesheet" href="./css/scene/navigation.css">
+  <link rel="stylesheet" href="./css/scene/starlight.css">
+  <link rel="stylesheet" href="./css/constellation/inscription.css">
+  <link rel="stylesheet" href="./css/observatory/instrument.css">
+  <link rel="stylesheet" href="./css/observatory/controls.css">
+  <link rel="stylesheet" href="./css/atlas/surface.css">
+  <link rel="stylesheet" href="./css/atlas/map.css">
+  <link rel="stylesheet" href="./css/planetarium/chart.css">
+  <link rel="stylesheet" href="./css/planetarium/controls.css">
+  <link rel="stylesheet" href="./css/finale/entry.css">
+  <link rel="stylesheet" href="./css/finale/theater.css">
+  <link rel="stylesheet" href="./css/finale/print.css">
+  <script defer src="./js/core/time.js"></script>
+  <script defer src="./js/data/lunar-nights.js"></script>
+  <script defer src="./js/data/piano-dynamics.js"></script>
+  <script defer src="./js/components/clock.js"></script>
+  <script defer src="./js/scene/letter.js"></script>
+  <script defer src="./js/components/piano.js"></script>
+  <script defer src="./js/scene/piano-light.js"></script>
+  <script defer src="./js/constellation/inscription.js"></script>
+  <script defer src="./js/observatory/lunar-light.js"></script>
+  <script defer src="./js/observatory/night-scale.js"></script>
+  <script defer src="./js/data/atlas-places.js"></script>
+  <script defer src="./js/atlas/map-lens.js"></script>
+  <script defer src="./js/atlas/surface.js"></script>
+  <script defer src="./js/data/sky-guide.js"></script>
+  <script defer src="./js/data/sky-stars.js"></script>
+  <script defer src="./js/data/sky-ephemeris.js"></script>
+  <script defer src="./js/planetarium/coordinates.js"></script>
+  <script defer src="./js/planetarium/chart.js"></script>
+  <script defer src="./js/planetarium/export.js"></script>
+  <script defer src="./js/planetarium/view.js"></script>
+  <script defer src="./js/observatory/chronicle.js"></script>
+  <script defer src="./js/finale/landscape.js"></script>
+  <script defer src="./js/finale/print-grid.js"></script>
+  <script defer src="./js/finale/sequence.js"></script>
+  <script defer src="./js/finale/print.js"></script>
+  <script defer src="./js/finale/view.js"></script>
+</head>
+<body>
+  <div class="page">
+    <main class="night">
+      <div class="sky-art" aria-hidden="true">
+        <div class="glints">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <header class="masthead frame">
+        <h1 class="wordmark">
+          <svg class="brand-moon" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M30.2 29.8A14.1 14.1 0 0 1 14.8 8.3a14.8 14.8 0 1 0 15.4 21.5Z" fill="currentColor"/>
+            <path d="m29 5 1.3 4.3 3.9 1.2-3.9 1.3-1.3 4.3-1.3-4.3-3.9-1.3 3.9-1.2L29 5Z" fill="currentColor"/>
+            <circle cx="35.7" cy="20.9" r="1.2" fill="currentColor"/>
+          </svg>
+          <span>شبِ دویستم</span>
+        </h1>
+        <div class="sound">
+          <button id="music" class="music" data-piano-toggle type="button" aria-label="پیانوی آرام" aria-pressed="false" hidden>
+            <svg class="music-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 17V6.5l11-2v10.8M9 9.8l11-2"/>
+              <ellipse cx="6.4" cy="17.7" rx="2.8" ry="2.1"/><ellipse cx="17.4" cy="16.1" rx="2.8" ry="2.1"/>
+            </svg>
+            <span class="levels" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="music-label" data-piano-label>پخش پیانو</span>
+          </button>
+          <span id="audio-status" data-piano-status role="status"></span>
+        </div>
+      </header>
+
+      <section class="experience" aria-label="پیام برای فرشته">
+        <details id="letter" class="letter">
+          <summary id="moon" aria-label="ماه رو لمس کن؛ نمایش پیام برای فرشته">
+            <span class="lunar-stage" aria-hidden="true">
+              <span class="halo"></span>
+              <span class="orbit orbit-far"></span>
+              <span class="orbit orbit-near"></span>
+              <span class="satellite star-one"></span>
+              <span class="satellite star-two"></span>
+              <img class="moon-image" src="./assets/moon.webp" width="920" height="920" fetchpriority="high" alt="">
+            </span>
+            <span class="invitation">
+              <span class="dedication">برای فرشته</span>
+              <span class="touch-prompt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true">
+                  <path d="M9.7 10.5V7a1.6 1.6 0 0 1 3.2 0v6.2l1.3-.8a2 2 0 0 1 1.8 0l2.5 1.3a2 2 0 0 1 1.1 2l-.6 3.1a3.4 3.4 0 0 1-3.3 2.7h-2.4a4.2 4.2 0 0 1-3.3-1.6l-4.1-5.3a1.4 1.4 0 0 1 2.1-1.9l1.7 1.7v-4Z"/>
+                  <path d="M5.2 7.4a6.2 6.2 0 0 1 12.1-1.7"/>
+                </svg>
+                ماه رو لمس کن
+              </span>
+            </span>
+          </summary>
+          <div class="note" id="note">
+            <p class="opening-line">خب فرشته خانم، کد زدنش آسون‌تر از نوشتن این یه خط <span class="keep">بود <span class="laugh">😂</span></span></p>
+            <p class="farewell-line">خداحافظ. از ته دلم امیدوارم هر جا هستی، <span class="keep">دلت خوش باشه.</span></p>
+            <p class="signature">امیرحسین اقتصادی</p>
+            <div class="letter-actions">
+              <button id="final-open" class="final-entry" type="button" aria-haspopup="dialog" aria-controls="finale" hidden>
+                <span class="final-emblem" aria-hidden="true"></span>تماشای آخرین قاب
+              </button>
+              <button class="close-note" id="close-note" type="button" hidden>بستن پیام</button>
+            </div>
+          </div>
+          <figure class="inscription" id="constellation-inscription">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="32 22 478 236" width="478" height="236" id="name-sky" class="fereshteh-constellation" role="img" aria-label="فرشته، نوشته‌شده با ستاره‌ها">
+              <defs>
+                <linearGradient id="fereshteh-star-ink" x1="492" y1="72" x2="57" y2="175" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#f1d8a7" />
+                  <stop offset=".29" stop-color="#e4d8c8" />
+                  <stop offset=".61" stop-color="#b7d4ee" />
+                  <stop offset="1" stop-color="#f0e0bc" />
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#fereshteh-star-ink)" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round">
+                <path class="name-stroke" pathLength="1" style="--order:0" d="M481 118 Q480 106 469 96 Q460 97 453 106 Q447 116 450 123 Q454 129 462 129 Q472 127 481 118" />
+                <path class="name-stroke" pathLength="1" style="--order:1" d="M481 118 Q489 118 491 130 Q491 140 487 148 Q480 159 462 164 Q449 168 432 168 Q427 175 425 191 Q423 209 408 221 Q393 236 375 240 Q359 241 340 234" />
+                <path class="name-stroke" pathLength="1" style="--order:2" d="M432 168 Q424 165 422 146" />
+                <path class="name-stroke" pathLength="1" style="--order:3" d="M339 114 L338 134 Q338 147 323 149 Q316 150 306 143 Q298 146 291 153 Q273 168 253 154" />
+                <path class="name-stroke" pathLength="1" style="--order:4" d="M306 143 Q303 134 307 119" />
+                <path class="name-stroke" pathLength="1" style="--order:5" d="M253 154 Q252 147 259 133" />
+                <path class="name-stroke" pathLength="1" style="--order:6" d="M253 154 Q234 165 215 168 Q189 170 171 166 Q163 164 156 156 Q140 165 124 167 Q108 171 101 158 Q97 150 94 139" />
+                <path class="name-stroke" pathLength="1" style="--order:7" d="M156 156 L157 143" />
+                <path class="name-stroke" pathLength="1" style="--order:8" d="M94 139 Q91 125 90 110 Q87 95 91 75" />
+                <path class="name-stroke" pathLength="1" style="--order:9" d="M89 109 Q72 112 59 127 Q49 138 55 145 Q68 151 94 139" />
+              </g>
+              <g class="name-guides" fill="none" stroke="#a3bed5" stroke-width="1.05" opacity=".48" stroke-dasharray="1 4" stroke-linecap="round">
+                <path d="M281 79 L293 49 L310 72" />
+                <path d="M281 79 L310 72" />
+                <path d="M134 96 L159 89" />
+              </g>
+              <g class="name-stars" fill="#d6e5f6">
+                <circle cx="469" cy="96" r="2.1" fill="#fff1ce" />
+                <circle cx="449.8" cy="122" r="1.9" fill="#d7e8fc" />
+                <circle cx="481" cy="118" r="2.4" fill="#d7e8fc" />
+                <circle cx="487" cy="148" r="1.9" fill="#d7e8fc" />
+                <circle cx="432" cy="168" r="2.6" fill="#fff1ce" />
+                <circle cx="408" cy="221" r="2.1" fill="#d7e8fc" />
+                <circle cx="375" cy="240" r="2.8" fill="#fff1ce" />
+                <circle cx="340" cy="234" r="1.9" fill="#d7e8fc" />
+                <circle cx="339" cy="114" r="2.4" fill="#fff1ce" />
+                <circle cx="322" cy="149" r="1.7" fill="#d7e8fc" />
+                <circle cx="306" cy="143" r="2.1" fill="#d7e8fc" />
+                <circle cx="307" cy="119" r="1.8" fill="#fff1ce" />
+                <circle cx="253" cy="154" r="2.1" fill="#d7e8fc" />
+                <circle cx="259" cy="133" r="1.7" fill="#d7e8fc" />
+                <circle cx="215" cy="168" r="1.9" fill="#d7e8fc" />
+                <circle cx="156" cy="156" r="2.3" fill="#d7e8fc" />
+                <circle cx="124" cy="167" r="1.7" fill="#d7e8fc" />
+                <circle cx="94" cy="139" r="2.7" fill="#fff1ce" />
+                <circle cx="54" cy="142" r="2.4" fill="#d7e8fc" />
+                <circle cx="91" cy="75" r="1.9" fill="#fff1ce" />
+              </g>
+              <g class="name-dots">
+                <g transform="translate(460 51) scale(1.19)">
+                  <circle r="8.1" fill="#ebd5ac" opacity=".095" />
+                  <path fill="#efddba" d="M0-7.6 1.65-2.3 6.7 0 1.8 2.2 0 7.5-1.8 2.2-6.7 0-1.65-2.3Z" />
+                  <circle r="1.55" fill="#fffbef" />
+                </g>
+                <g transform="translate(293 49) scale(1.04)">
+                  <path fill="#efddba" d="M0-7.6 1.65-2.3 6.7 0 1.8 2.2 0 7.5-1.8 2.2-6.7 0-1.65-2.3Z" />
+                  <circle r="1.55" fill="#fffbef" />
+                </g>
+                <g transform="translate(281 79) scale(0.91)">
+                  <path fill="#efddba" d="M0-7.6 1.65-2.3 6.7 0 1.8 2.2 0 7.5-1.8 2.2-6.7 0-1.65-2.3Z" />
+                  <circle r="1.55" fill="#fffbef" />
+                </g>
+                <g transform="translate(310 72) scale(0.94)">
+                  <path fill="#efddba" d="M0-7.6 1.65-2.3 6.7 0 1.8 2.2 0 7.5-1.8 2.2-6.7 0-1.65-2.3Z" />
+                  <circle r="1.55" fill="#fffbef" />
+                </g>
+                <g transform="translate(134 96) scale(0.96)">
+                  <path fill="#efddba" d="M0-7.6 1.65-2.3 6.7 0 1.8 2.2 0 7.5-1.8 2.2-6.7 0-1.65-2.3Z" />
+                  <circle r="1.55" fill="#fffbef" />
+                </g>
+                <g transform="translate(159 89) scale(1.04)">
+                  <path fill="#efddba" d="M0-7.6 1.65-2.3 6.7 0 1.8 2.2 0 7.5-1.8 2.2-6.7 0-1.65-2.3Z" />
+                  <circle r="1.55" fill="#fffbef" />
+                </g>
+              </g>
+            </svg>
+            <button class="inscription-replay" id="replay-inscription" type="button" aria-controls="name-sky" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 10a7.2 7.2 0 1 1 .8 6.2M5 5.5v4.8h4.8"/>
+              </svg>
+              <span>دوباره رسم کن</span>
+            </button>
+          </figure>
+        </details>
+      </section>
+      <nav class="sky-navigation frame" aria-label="گشت‌وگذار در آسمون">
+        <button class="observatory-entry" id="observatory-entry" type="button" data-open-observatory
+                aria-haspopup="dialog" aria-controls="observatory" aria-label="باز کردن رصدخانه‌ی ۲۰۰ شب" hidden>
+          <span class="entry-copy">
+            <span class="entry-title">رصدخانه‌ی ۲۰۰ شب</span>
+            <span class="entry-hint">ماه و ستاره‌ها، شب‌به‌شب</span>
+          </span>
+          <span class="entry-plate" aria-hidden="true">
+            <img src="./assets/lunar/passage.webp" width="538" height="104" alt="">
+          </span>
+        </button>
+      </nav>
+    </main>
+
+    <footer class="chronicle">
+      <div class="time-strip frame">
+        <div class="clock-heading">
+          <span class="section-mark" aria-hidden="true">✦</span>
+          <div>
+            <h2>روزشمار آشنایی</h2>
+            <p>از <time datetime="2026-05-18T14:30:00Z">۲۸ اردیبهشت ۱۴۰۵</time></p>
+          </div>
+        </div>
+        <div class="clock" id="clock" dir="ltr" role="timer" aria-label="زمان سپری‌شده از روز آشنایی" aria-live="off">
+          <div class="clock-unit clock-day"><span class="digit" id="days">––</span><span class="unit-name">روز</span></div>
+          <div class="clock-unit"><span class="digit" id="hours">––</span><span class="unit-name">ساعت</span></div>
+          <div class="clock-unit"><span class="digit" id="minutes">––</span><span class="unit-name">دقیقه</span></div>
+          <div class="clock-unit"><span class="digit" id="seconds">––</span><span class="unit-name">ثانیه</span></div>
+        </div>
+        <div class="milestone" id="milestone">
+          <span class="milestone-title" id="milestone-title">روز دویستم</span>
+          <time datetime="2026-12-04T14:30:00Z">۱۳ آذر ۱۴۰۵ <span class="separator">·</span> ۱۸:۰۰ تهران</time>
+        </div>
+      </div>
+      <noscript><p class="no-script">برای دیدن زمان زنده، جاوااسکریپت مرورگرت رو روشن کن.</p></noscript>
+    </footer>
+  </div>
+  <dialog id="observatory" class="observatory" dir="rtl" aria-labelledby="obs-title">
+    <header class="obs-bar">
+      <div class="obs-title-group">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="11.2" stroke-width=".9"/>
+          <ellipse cx="16" cy="16" rx="14.2" ry="5.1" transform="rotate(-36 16 16)" stroke-width="1.15"/>
+          <circle cx="23" cy="7" r="1.65" fill="currentColor" stroke="none"/>
+          <path d="M16 1v4M16 27v4" stroke-width=".8"/>
+        </svg>
+        <h2 id="obs-title">رصدخانه‌ی ۲۰۰ شب</h2>
+      </div>
+      <div id="obs-views" class="obs-views" role="tablist" aria-label="نمای رصدخانه" hidden>
+        <button type="button" id="night-tab" role="tab" aria-selected="true" aria-controls="night-panel">نمای شب‌ها</button>
+        <button type="button" id="surface-tab" role="tab" aria-selected="false" aria-controls="surface-panel" tabindex="-1">نمای نزدیک ماه</button>
+        <button type="button" id="sky-tab" role="tab" aria-selected="false" aria-controls="sky-panel" tabindex="-1" hidden>آسمان‌نما</button>
+      </div>
+      <button id="obs-close" class="obs-close" type="button" aria-label="بستن رصدخانه" autofocus>
+        <span>بستن</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+    </header>
+
+    <div class="obs-content" id="night-panel" role="tabpanel" aria-labelledby="night-tab">
+      <div class="obs-observation">
+        <div class="obs-reading">
+          <h3 class="obs-night" id="obs-night">شب ۲۰۰</h3>
+          <time id="obs-date" datetime="2026-12-04T14:30:00Z">جمعه ۱۳ آذر ۱۴۰۵</time>
+          <dl class="obs-data">
+            <div><dt>چهره‌ی ماه</dt><dd id="obs-phase">هلال کاهنده</dd></div>
+            <div><dt>بخش روشن</dt><dd><bdi id="obs-illumination" dir="ltr">۱۷٫۹٪</bdi></dd></div>
+            <div><dt>فاصله از زمین</dt><dd id="obs-distance">۳۹۳٬۰۰۰ کیلومتر</dd></div>
+          </dl>
+          <p class="obs-observation-time">هر شب در ساعت ۱۸ به وقت تهران</p>
+        </div>
+        <figure class="obs-finder" aria-label="شبیه‌سازی روشنایی ماه، با شمال ماه در بالای تصویر">
+          <div class="obs-calibration" aria-hidden="true">
+            <span class="obs-reticle obs-reticle-x"></span>
+            <span class="obs-reticle obs-reticle-y"></span>
+            <span class="obs-limb-ring"></span>
+            <span class="obs-north">شمال ماه</span>
+          </div>
+          <div id="obs-globe" class="obs-globe" aria-hidden="true">
+            <img src="./assets/lunar/albedo.webp" width="768" height="768" alt="" decoding="async">
+            <canvas id="obs-light" width="1" height="1"></canvas>
+          </div>
+        </figure>
+      </div>
+
+      <section class="obs-navigation" aria-labelledby="obs-track-title">
+        <div class="obs-nav-heading">
+          <label for="obs-range" id="obs-track-title">ماه رو شب‌به‌شب ببین</label>
+          <div class="obs-transport" dir="ltr" role="group" aria-label="مرور شب‌ها">
+            <button id="obs-prev" type="button" aria-label="شب قبلی" title="شب قبلی">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 5-5 5 5 5"/></svg>
+            </button>
+            <button id="obs-play" type="button" aria-pressed="false" dir="rtl">
+              <svg class="obs-play-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.8v10.4l8-5.2Z"/></svg>
+              <svg class="obs-pause-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.7 4.7h3v10.6h-3zm5.6 0h3v10.6h-3z"/></svg>
+              <span id="obs-play-label">پخش شب‌ها</span>
+            </button>
+            <button id="obs-next" type="button" aria-label="شب بعدی" title="شب بعدی">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 5 5 5-5 5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="obs-track" dir="ltr">
+          <svg id="obs-curve" viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+          <input id="obs-range" type="range" min="1" max="200" step="1" value="200" dir="ltr" aria-describedby="obs-curve-caption">
+        </div>
+        <div class="obs-stops" dir="ltr" role="group" aria-label="رفتن مستقیم به یک شب">
+          <button type="button" data-night="1" aria-label="رفتن به شب یک">۱</button>
+          <button type="button" data-night="50" aria-label="رفتن به شب پنجاه">۵۰</button>
+          <button type="button" data-night="100" aria-label="رفتن به شب صد">۱۰۰</button>
+          <button type="button" data-night="150" aria-label="رفتن به شب صد و پنجاه">۱۵۰</button>
+          <button type="button" data-night="200" aria-label="رفتن به شب دویست">۲۰۰</button>
+        </div>
+        <p id="obs-curve-caption" class="obs-caption">هر قله روی این خط، یک ماهِ کامله.</p>
+      </section>
+    </div>
+    <section class="atlas-panel" id="surface-panel" role="tabpanel" aria-labelledby="surface-tab" hidden>
+      <div class="atlas-layout">
+        <div class="atlas-visual">
+          <div class="atlas-field" id="atlas-field">
+            <div class="atlas-overview" id="atlas-overview">
+              <div class="atlas-disk">
+                <img src="./assets/lunar/albedo.webp" width="768" height="768" loading="lazy" alt="نقشه‌ی نیمه‌ی رو به زمین ماه، شمال در بالا">
+                <div id="atlas-markers"></div>
+              </div>
+            </div>
+            <div class="atlas-region" id="atlas-region" role="group" aria-label="تصویر نزدیک سطح ماه" tabindex="-1" hidden>
+              <div class="atlas-plane" id="atlas-plane">
+                <img data-region="tycho" src="./assets/atlas/tycho.webp" width="960" height="720" loading="lazy" alt="دهانه‌ی تیکو و بلندی‌های پیرامونش" hidden>
+                <img data-region="copernicus" src="./assets/atlas/copernicus.webp" width="960" height="720" loading="lazy" alt="دیواره‌های پلکانی و کف دهانه‌ی کوپرنیک" hidden>
+                <img data-region="plato" src="./assets/atlas/plato.webp" width="960" height="720" loading="lazy" alt="کف تیره‌ی دهانه‌ی افلاطون در میان بلندی‌ها" hidden>
+                <img data-region="tranquillitatis" src="./assets/atlas/tranquillitatis.webp" width="960" height="720" loading="lazy" alt="نمای بالای دشت بازالتی دریای آرامش" hidden>
+              </div>
+              <span class="atlas-scale" aria-label="مقیاس تقریبی در مرکز نقشه"><span id="atlas-scale"></span></span>
+            </div>
+            <span class="atlas-north" aria-hidden="true"><i></i>شمال</span>
+          </div>
+          <div class="atlas-tools" id="atlas-tools" hidden>
+            <button class="atlas-back" id="atlas-back" type="button">دیدن کل ماه</button>
+            <div class="atlas-zoom" role="group" aria-label="بزرگ‌نمایی" dir="ltr">
+              <button id="atlas-out" type="button" aria-label="کوچک‌تر">−</button>
+              <output id="atlas-magnification" aria-label="ضریب بزرگ‌نمایی" aria-live="off">۱×</output>
+              <button id="atlas-in" type="button" aria-label="بزرگ‌تر">+</button>
+            </div>
+          </div>
+          <p class="atlas-pan-help" id="atlas-pan-help" hidden>برای جابه‌جایی، روی تصویر بکش یا از کلیدهای جهت استفاده کن.</p>
+        </div>
+        <div class="atlas-reading">
+          <h3 id="atlas-heading">کجای ماه رو ببینیم؟</h3>
+          <p class="atlas-latin" id="atlas-latin" lang="la" dir="ltr" hidden></p>
+          <p class="atlas-story" id="atlas-story">روی یکی از نشونه‌ها بزن تا همون‌جا رو از نزدیک ببینی.</p>
+          <div class="atlas-picks" id="atlas-picks" role="group" aria-label="انتخاب ناحیه‌ی ماه"></div>
+          <dl class="atlas-meta" id="atlas-meta" hidden>
+            <div><dt>قطر تقریبی</dt><dd id="atlas-diameter"></dd></div>
+            <div><dt>مختصات مرکز</dt><dd id="atlas-location"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <details class="atlas-credits"><summary>درباره‌ی نقشه</summary>
+        <p>نماهای نزدیک از عکس‌های دوربین مدارگرد شناسایی ماه ساخته شده‌ن. نور این عکس‌ها مربوط به زمان ثبت اون‌هاست. نشونه‌ها جای مرکز هر ناحیه رو نشون می‌دن.</p>
+        <p><a href="https://trek.nasa.gov/moon/" target="_blank" rel="noopener noreferrer">تصاویر ماه در NASA Moon Trek</a> · <a href="https://planetarynames.wr.usgs.gov/" target="_blank" rel="noopener noreferrer">نام‌ها و مختصات در فهرست IAU و USGS</a></p>
+      </details>
+      <span class="obs-visually-hidden" id="atlas-status" role="status"></span>
+    </section>
+    <section class="planet-panel" id="sky-panel" role="tabpanel" aria-labelledby="sky-tab" hidden>
+      <header class="planet-heading">
+        <div><h3 id="sky-title">آسمان تهران</h3><time id="sky-date"></time></div>
+        <p class="planet-clock"><bdi id="sky-time" dir="ltr">۲۱:۰۰</bdi><span id="sky-light"></span></p>
+      </header>
+      <div class="planet-layout">
+        <figure class="planet-figure">
+          <canvas id="sky-chart" width="600" height="600" role="img" aria-label="نقشه‌ی آسمان" aria-describedby="sky-orientation sky-readout">برای خواندن جای ماه و ستاره‌ها از فهرست کنار نقشه استفاده کن.</canvas>
+          <figcaption id="sky-orientation">وسط دایره درست بالای سرته. دورش افقه و شرق سمت چپه.</figcaption>
+        </figure>
+        <div class="planet-controls">
+          <div class="planet-selects">
+            <label for="sky-city">شهر<select id="sky-city"></select></label>
+            <label for="sky-night">شب رصدخانه<select id="sky-night"></select></label>
+          </div>
+          <div class="planet-time-control">
+            <label for="sky-hour">ساعت به وقت ایران</label>
+            <input id="sky-hour" type="range" min="0" max="48" step="1" value="12" dir="ltr" aria-describedby="sky-ticks">
+            <div class="planet-ticks" dir="ltr" id="sky-ticks"><bdi>۱۸:۰۰</bdi><bdi>۰۰:۰۰</bdi><bdi>۰۶:۰۰</bdi></div>
+            <button type="button" class="planet-play" id="sky-play" aria-pressed="false"><span aria-hidden="true">▷</span> <span id="sky-play-label">پخش حرکت آسمان</span></button>
+          </div>
+          <div class="planet-target">
+            <label for="sky-object">روی نقشه پیداش کن<select id="sky-object"></select></label>
+            <div id="sky-readout"><span id="sky-object-status"></span><span id="sky-object-name" dir="ltr" lang="en"></span></div>
+            <dl class="planet-measures">
+              <div><dt>ارتفاع از افق</dt><dd id="sky-alt"></dd></div>
+              <div><dt>جهت</dt><dd id="sky-bearing"></dd></div>
+            </dl>
+            <button type="button" class="planet-jump" id="sky-find" hidden></button>
+          </div>
+          <label class="planet-lines"><input id="sky-lines" type="checkbox" checked>خط‌های صورت‌های فلکی</label>
+          <button type="button" class="planet-save" id="sky-save">ذخیره‌ی نقشه به‌صورت عکس</button>
+          <a id="sky-export-link" class="planet-retry" download hidden>دانلود عکس نقشه</a>
+        </div>
+      </div>
+      <details class="atlas-credits"><summary>نقشه رو چطور بخونم؟</summary>
+        <p>شهر و شب رو انتخاب کن و ساعت رو از عصر تا صبح جابه‌جا کن. می‌تونی روی ماه یا یکی از ستاره‌های نام‌دار بزنی. اگر زیر افق باشه، فهرست همون‌جا بهت می‌گه. بعد از نیمه‌شب، تاریخ بالای نقشه عوض می‌شه.</p>
+        <p>نوار کم‌رنگ مسیر تقریبی راه شیریه. جای اجرام برای مرکز شهر و افق صاف حساب شده. ابر، ساختمان و شکست نور نزدیک افق توی محاسبه نیست. اندازه‌ی علامت ماه برای پیدا کردنش بزرگ‌تر کشیده شده.</p>
+        <p><a href="https://heasarc.gsfc.nasa.gov/W3Browse/catalog/bsc5p.html" target="_blank" rel="noopener noreferrer">فهرست ستاره‌های درخشان ییل</a> · <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">محاسبات ماه و خورشید</a></p>
+      </details>
+      <span class="obs-visually-hidden" id="sky-status" role="status"></span>
+    </section>
+    <span id="obs-status" class="obs-visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
+  </dialog>
+  <dialog id="finale" class="finale" aria-labelledby="final-title" aria-modal="true" dir="rtl">
+    <section class="final-stage" id="final-stage" aria-label="ماه و بازتابش روی آب">
+      <canvas id="final-canvas" aria-hidden="true"></canvas>
+      <img id="final-sky-source" src="./assets/sky.webp" alt="" hidden>
+      <button id="final-water" class="final-water" type="button" aria-label="روی آب موج بنداز"></button>
+      <header class="final-top">
+        <h2 class="final-title" id="final-title" tabindex="-1"><span class="final-emblem" aria-hidden="true"></span>آخرین قاب</h2>
+        <div class="final-top-actions">
+          <button type="button" class="final-audio" data-piano-toggle aria-label="پیانوی آرام" aria-pressed="false" hidden><span aria-hidden="true">♫</span> <span data-piano-label>پخش پیانو</span></button>
+          <button type="button" id="final-close">برگشت به نامه</button>
+        </div>
+      </header>
+      <p class="final-quote" id="final-quote" aria-hidden="true">دلت خوش باشه.</p>
+      <div class="final-dock">
+        <progress id="final-progress" max="1" value="0" aria-label="زمان سپری‌شده‌ی آخرین قاب"></progress>
+        <div class="final-transport">
+          <button type="button" id="final-play">مکث</button>
+          <button type="button" id="final-skip">رفتن به پایان</button>
+          <button type="button" id="final-quiet" aria-controls="final-stage">فقط منظره</button>
+        </div>
+        <button type="button" id="final-card-open" class="final-primary" aria-controls="print-panel"><span class="print-symbol" aria-hidden="true"></span>قابِ شب دویستم</button>
+        <span class="final-error" role="status" data-piano-status></span>
+      </div>
+      <button type="button" id="final-tools" class="final-tools" hidden>نمایش دکمه‌ها</button>
+    </section>
+    <section class="print-panel" id="print-panel" aria-labelledby="print-title" hidden>
+      <header class="print-top">
+        <h2 id="print-title" tabindex="-1">قابِ شب دویستم</h2>
+        <button type="button" id="print-back">برگشت به منظره</button>
+      </header>
+      <div class="print-layout">
+        <figure class="print-figure" id="print-art">
+          <img id="print-image" src="./assets/finale/Fereshteh-Shab-200.png" width="1200" height="1800" loading="lazy"
+               alt="قاب شب دویستم برای فرشته، با تصویر ماه، متن خداحافظی و امضای امیرحسین اقتصادی. زیر تصویر، دویست ماه به ترتیب تاریخ چیده شده.">
+          <span id="print-ring" class="print-ring" aria-hidden="true"></span>
+          <span id="print-tooltip" class="print-tooltip" aria-hidden="true" hidden></span>
+        </figure>
+        <div class="print-inspector">
+          <h3 id="print-current">شب ۲۰۰</h3>
+          <p id="print-reading" aria-live="polite" aria-atomic="true"></p>
+          <label for="print-night">انتخاب شب</label>
+          <input id="print-night" type="range" min="1" max="200" value="200" step="1" dir="ltr">
+          <div class="print-ends" dir="ltr" aria-hidden="true"><span>۱</span><span>۲۰۰</span></div>
+          <p class="print-tip">روی هر کدوم از ماه‌های قاب هم بزنی، تاریخ همون شب رو اینجا می‌بینی.</p>
+          <a id="print-download" class="final-primary" href="./assets/finale/Fereshteh-Shab-200.png" download="Fereshteh-Shab-200.png">ذخیره‌ی قاب</a>
+        </div>
+      </div>
+    </section>
+  </dialog>
+  <audio id="piano" src="./assets/piano.mp3" preload="none" loop></audio>
+</body>
+</html>

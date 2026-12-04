@@ -1,0 +1,42 @@
+.letter-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.25rem .7rem;
+  margin-block-start:.9rem;
+}
+.letter-actions .close-note { margin:0; }
+.final-entry {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.65rem;
+  min-height:46px;
+  padding:.55rem 1.15rem;
+  border:1px solid #ad9c7d;
+  border-radius:999px;
+  background:linear-gradient(140deg,#192d47,#101d31);
+  color:#fff1cf;
+  box-shadow:0 4px 22px #030c1d52;
+}
+.final-emblem {
+  display:inline-block;
+  position:relative;
+  width:1.04em;
+  height:1.04em;
+  flex:none;
+  border:1px solid currentColor;
+  border-radius:50%;
+  overflow:hidden;
+}
+.final-emblem::after {
+  content:"";
+  position:absolute;
+  inset:-1px 28% -1px -35%;
+  border-radius:50%;
+  background:currentColor;
+}
+@media (hover:hover) {
+  .final-entry:hover { background:#263b55; border-color:#f5dcad; }
+}

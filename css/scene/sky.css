@@ -1,0 +1,105 @@
+.night {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.sky-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #06132d;
+  background-image:
+    linear-gradient(to bottom, rgb(2 7 22 / .02) 15%, transparent 63%, rgb(3 10 22 / .25) 100%),
+    url("../../assets/sky.webp");
+  background-position: center bottom;
+  background-size: cover;
+}
+
+.sky-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 39%, rgb(103 137 200 / .13), transparent 53%);
+}
+
+.glints {
+  position: absolute;
+  inset: 0;
+}
+
+.glints i, .satellite {
+  position: absolute;
+  width: var(--size, 6px);
+  height: var(--size, 6px);
+  background: #dfeaff;
+  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 39%);
+}
+
+.glints i {
+  opacity: .56;
+  animation: twinkle 7s ease-in-out infinite alternate;
+}
+
+.glints i:nth-child(1) {
+  left: 16%;
+  top: 21%;
+  --size: 7px;
+  animation-delay: -3s;
+}
+
+.glints i:nth-child(2) {
+  left: 28%;
+  top: 57%;
+  --size: 4px;
+}
+
+.glints i:nth-child(3) {
+  left: 74%;
+  top: 31%;
+  --size: 8px;
+  animation-delay: -5s;
+}
+
+.glints i:nth-child(4) {
+  left: 82%;
+  top: 62%;
+  --size: 5px;
+  animation-delay: -2s;
+}
+
+.glints i:nth-child(5) {
+  left: 7%;
+  top: 52%;
+  --size: 4px;
+  animation-delay: -6s;
+}
+
+.glints i:nth-child(6) {
+  left: 62%;
+  top: 14%;
+  --size: 4px;
+  animation-delay: -4s;
+}
+
+.glints i:nth-child(7) {
+  left: 40%;
+  top: 12%;
+  --size: 3px;
+  animation-delay: -1s;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .28;
+  }
+  to {
+    opacity: .74;
+  }
+}
